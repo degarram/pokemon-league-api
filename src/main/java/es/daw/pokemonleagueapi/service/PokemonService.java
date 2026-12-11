@@ -14,7 +14,7 @@ import java.util.List;
 public class PokemonService {
 
     private final PokemonRepository pokemonRepository;
-    private final TrainerRepository entrenadorService;
+    private final TrainerRepository trainerRepository;
 
     public List<Pokemon> listAll() {
         return pokemonRepository.findAll();
@@ -26,7 +26,7 @@ public class PokemonService {
     }
 
     public List<Pokemon> findByTrainerId(Long trainerId) {
-        if (!entrenadorService.existsById(trainerId)) {
+        if (!trainerRepository.existsById(trainerId)) {
             throw new ResourceNotFoundException("Trainer not found with id: " + trainerId);
         }
         return pokemonRepository.findByTrainerId(trainerId);

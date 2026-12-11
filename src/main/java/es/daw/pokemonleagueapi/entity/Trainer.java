@@ -28,4 +28,14 @@ public class Trainer {
     @OneToMany(mappedBy = "trainer")
     @Builder.Default
     private List<Pokemon> pokemon = new ArrayList<>();
+
+    public void addPokemon(Pokemon pokemon) {
+        pokemon.setTrainer(this);
+        this.pokemon.add(pokemon);
+    }
+
+    public void removePokemon(Pokemon pokemon) {
+        this.pokemon.remove(pokemon);
+        pokemon.setTrainer(null);
+    }
 }
