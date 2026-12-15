@@ -26,10 +26,10 @@ INSERT INTO role (name) VALUES ('ADMIN');
 INSERT INTO role (name) VALUES ('USER');
 
 -- Password for all users: 1234 (encrypted with BCrypt)
-INSERT INTO user (username, password, active) VALUES ('admin', '$2a$10$yDIgCIVCfk9/PHoHmNNEDeYDSXql0VTJFjktLD2y9sfoeIf8OWDj.', TRUE);
-INSERT INTO user (username, password, active) VALUES ('lucia', '$2a$10$0xgT51Zd9YLkfscuYXNzzOOPCVK5sXr/jxCyAYUswWUsbm/jdnAnO', TRUE);
-INSERT INTO user (username, password, active) VALUES ('mateo', '$2a$10$uVbra4G9YqE3ps2olcsqNeqnE7UsVDONcKVFuJg.z7RXD6butbt6i', TRUE);
-INSERT INTO user (username, password, active) VALUES ('hugo', '$2a$10$pvV5FaKUBTFlq7LAJDr4d.E/Glf5hriGEJfgoBQf1LxcmBkr1dgLS', FALSE);
+INSERT INTO app_user (username, password, active) VALUES ('admin', '$2a$10$yDIgCIVCfk9/PHoHmNNEDeYDSXql0VTJFjktLD2y9sfoeIf8OWDj.', TRUE);
+INSERT INTO app_user (username, password, active) VALUES ('lucia', '$2a$10$0xgT51Zd9YLkfscuYXNzzOOPCVK5sXr/jxCyAYUswWUsbm/jdnAnO', TRUE);
+INSERT INTO app_user (username, password, active) VALUES ('mateo', '$2a$10$uVbra4G9YqE3ps2olcsqNeqnE7UsVDONcKVFuJg.z7RXD6butbt6i', TRUE);
+INSERT INTO app_user (username, password, active) VALUES ('hugo', '$2a$10$pvV5FaKUBTFlq7LAJDr4d.E/Glf5hriGEJfgoBQf1LxcmBkr1dgLS', FALSE);
 
 -- admin has both roles; the rest, only USER
 INSERT INTO user_role (user_id, role_id) VALUES (1, 1);
