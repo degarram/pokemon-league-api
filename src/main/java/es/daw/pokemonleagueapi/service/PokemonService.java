@@ -1,12 +1,14 @@
 package es.daw.pokemonleagueapi.service;
 
 import es.daw.pokemonleagueapi.entity.Pokemon;
+import es.daw.pokemonleagueapi.entity.Trainer;
 import es.daw.pokemonleagueapi.exception.ResourceNotFoundException;
 import es.daw.pokemonleagueapi.repository.PokemonRepository;
 import es.daw.pokemonleagueapi.repository.TrainerRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
@@ -30,5 +32,26 @@ public class PokemonService {
             throw new ResourceNotFoundException("Trainer not found with id: " + trainerId);
         }
         return pokemonRepository.findByTrainerId(trainerId);
+    }
+    
+    public Pokemon capture(Pokemon pokemon, Long trainerId) {
+        Trainer trainer = trainerRepository.findById(trainerId)
+                .orElseThrow(() -> new ResourceNotFoundException("Trainer not found with id: " + trainerId));
+
+        pokemon.setCaptureDate(LocalDate.now());
+        trainer.addPokemon(pokemon);
+        return pokemonRepository.save(pokemon);
+    }
+
+    public Pokemon train(Long id, String nickname, Integer level) {
+        Pokemon pokemon = findById(id);
+        pokemon.setNickname(nickname);
+        pokemon.setLevel(level);
+        return pokemonRepository.save(pokemon);
+    }
+
+    public void release(Long id) {
+        Pokemon pokemon = findById(id);
+        pokemonRepository.delete(pokemon);
     }
 }
