@@ -1,19 +1,20 @@
 package es.daw.pokemonleagueapi.controller;
 
 import es.daw.pokemonleagueapi.dto.PokemonResponse;
+import es.daw.pokemonleagueapi.dto.TrainerRequest;
 import es.daw.pokemonleagueapi.dto.TrainerResponse;
 import es.daw.pokemonleagueapi.entity.Trainer;
 import es.daw.pokemonleagueapi.mapper.PokemonMapper;
 import es.daw.pokemonleagueapi.mapper.TrainerMapper;
 import es.daw.pokemonleagueapi.service.PokemonService;
 import es.daw.pokemonleagueapi.service.TrainerService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
+import java.net.URI;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -49,4 +50,16 @@ public class TrainerRestController {
         return ResponseEntity.ok(response);
     }
 
+    @PostMapping
+    public ResponseEntity<TrainerResponse> create(@Valid @RequestBody TrainerRequest request) {
+        Trainer trainer = trainerMapper.toModelEntity(request);
+        Trainer created = trainerService.create(trainer);
+
+        URI uri = ServletUriComponentsBuilder.fromCurrentRequest()
+                .path("/{id}")
+                .buildAndExpand(created.getId())
+                .toUri();
+
+        return ResponseEntity.created(uri).body(trainerMapper.toDto(created));
+    }
 }
