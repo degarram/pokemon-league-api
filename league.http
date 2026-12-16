@@ -9,3 +9,49 @@ GET http://localhost:8080/api/v1/pokemon/1
 
 ### Non-existent Pokémon
 GET http://localhost:8080/api/v1/pokemon/999
+
+### Capture a Pokémon
+POST http://localhost:8080/api/v1/pokemon
+Content-Type: application/json
+
+{
+  "species": "Eevee",
+  "nickname": "Fluff",
+  "level": 5,
+  "trainerId": 2
+}
+
+### Capture with invalid data
+POST http://localhost:8080/api/v1/pokemon
+Content-Type: application/json
+
+{
+  "species": "",
+  "level": 150,
+  "trainerId": 2
+}
+
+### Capture for a non-existent trainer
+POST http://localhost:8080/api/v1/pokemon
+Content-Type: application/json
+
+{
+  "species": "Eevee",
+  "level": 5,
+  "trainerId": 99
+}
+
+### Train a Pikachu
+PUT http://localhost:8080/api/v1/pokemon/1
+Content-Type: application/json
+
+{
+  "nickname": "Bolt",
+  "level": 26
+}
+
+### Release a Pokémon
+DELETE http://localhost:8080/api/v1/pokemon/2
+
+### Release a Pokémon that doesn't exist
+DELETE http://localhost:8080/api/v1/pokemon/999
