@@ -1,5 +1,6 @@
 package es.daw.pokemonleagueapi.service;
 
+import es.daw.pokemonleagueapi.dto.PokemonUpdateRequest;
 import es.daw.pokemonleagueapi.entity.Pokemon;
 import es.daw.pokemonleagueapi.entity.Trainer;
 import es.daw.pokemonleagueapi.exception.ResourceNotFoundException;
@@ -43,10 +44,10 @@ public class PokemonService {
         return pokemonRepository.save(pokemon);
     }
 
-    public Pokemon train(Long id, String nickname, Integer level) {
+    public Pokemon train(Long id, PokemonUpdateRequest request) {
         Pokemon pokemon = findById(id);
-        pokemon.setNickname(nickname);
-        pokemon.setLevel(level);
+        pokemon.setNickname(request.nickname());
+        pokemon.setLevel(request.level());
         return pokemonRepository.save(pokemon);
     }
 

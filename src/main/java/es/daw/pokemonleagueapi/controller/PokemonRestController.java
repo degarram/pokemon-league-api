@@ -57,7 +57,7 @@ public class PokemonRestController {
     @PutMapping("/{id}")
     public ResponseEntity<PokemonResponse> train(@PathVariable Long id,
                                                     @Valid @RequestBody PokemonUpdateRequest request) {
-        Pokemon trained = pokemonService.train(id, request.nickname(), request.level());
+        Pokemon trained = pokemonService.train(id, request);
         return ResponseEntity.ok(pokemonMapper.toDto(trained));
     }
 
